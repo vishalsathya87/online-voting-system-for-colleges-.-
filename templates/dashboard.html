@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting system - Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-secondary text-light">
+    <div class="container my-5">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} text-dark">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <a href="{{ url_for('index') }}"><button class="btn btn-dark text-light px-3">Back</button></a>
+        <a href="{{ url_for('logout') }}"><button class="btn btn-dark text-light px-3">Logout</button></a>
+
+        <h1 class="my-3">Voting System</h1>
+        <div class="row my-5">
+            <div class="col-md-7">
+                {% if candidates %}
+                    {% for candidate in candidates %}
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <img src="{{ url_for('static', filename='uploads/' + candidate.photo) }}" alt="Candidate image" style="width:100px; height:100px; object-fit:cover; border-radius:5px;">
+                            </div>
+                            <div class="col-md-8">
+                                <strong class="text-dark h5">Candidate name:</strong> {{ candidate.username }}<br>
+                                <strong class="text-dark h5">Votes:</strong> {{ candidate.votes }}<br>
+                            </div>
+                        </div>
+                    
+                        <form action="{{ url_for('vote') }}" method="post">
+                            <input type="hidden" name="candidateid" value="{{ candidate.id }}">
+                            
+                            {% if user.status == 1 %}
+                                <button type="button" class="bg-success my-3 text-white px-3" disabled>Voted</button>
+                            {% else %}
+                                <button class="bg-danger my-3 text-white px-3" type="submit">Vote</button>
+                            {% endif %}
+                        </form>
+                        <hr>
+                    {% endfor %}
+                {% else %}
+                    <div class="container">
+                        <p>No Candidates to display</p>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="col-md-5">
+                <img src="{{ url_for('static', filename='uploads/' + user.photo) }}" alt="Voter image" style="width:150px; height:150px; object-fit:cover; border-radius:50%;">
+                <br><br>
+                <strong class="text-dark h5">Name:</strong> {{ user.username }} <br><br>
+                <strong class="text-dark h5">Mobile:</strong> {{ user.mobile }}<br><br>
+                <strong class="text-dark h5">Status:</strong> 
+                {% if user.status == 1 %}
+                    <b class="text-success">Voted</b>
+                {% else %}
+                    <b class="text-danger">Not Voted</b>
+                {% endif %}
+                <br><br>   
+            </div>
+        </div>
+    </div>
+</body>
+</html>

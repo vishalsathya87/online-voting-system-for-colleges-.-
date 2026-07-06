@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting system - Registration Page</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-dark">
+    <h1 class="text-center text-info">Voting System</h1>
+    <div class="bg-info py-4">
+        <h2 class="text-center">Register Account</h2>
+        <div class="container text-center">
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <script>alert("{{ message }}");</script>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('register') }}" method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <input type="text" class="form-control w-50 m-auto" placeholder="Enter your username" required name="username">
+                </div>
+                <div class="mb-3">
+                    <input type="text" class="form-control w-50 m-auto" placeholder="Enter your mobile number" required name="mobile" maxlength="10" minlength="10">
+                </div>
+                <div class="mb-3">
+                    <input type="password" class="form-control w-50 m-auto" placeholder="Enter your password" required name="password">
+                </div>
+                <div class="mb-3">
+                    <input type="password" class="form-control w-50 m-auto" placeholder="Confirm Password" required name="cpassword">
+                </div>
+                <div class="mb-3">
+                    <input type="file" class="form-control w-50 m-auto" name="photo">
+                </div>
+                <div class="mb-3">
+                    <select name="std" class="form-control w-50 m-auto mb-3">
+                        <option value="Candidate">Candidate</option>
+                        <option value="Voter">Voter</option>
+                    </select>
+                    <button type="submit" class="btn btn-dark my-4">Register</button>
+                    <p>Already have an account? <a href="{{ url_for('index') }}" class="text-white">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

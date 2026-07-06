@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Voting System - Login</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-dark">
+
+<div class="container py-5">
+
+    <div class="text-center mb-3">
+        <img src="{{ url_for('static', filename='uploads/images.jpg') }}"
+             alt="College Logo"
+             width="90"
+             height="90"
+             class="rounded-circle">
+    </div>
+
+    <h1 class="text-info text-center mb-4">
+        Online Voting System
+    </h1>
+
+    <div class="card bg-info shadow mx-auto" style="max-width:600px;">
+
+        <div class="card-body">
+
+            <h3 class="text-center mb-4">
+                Login Panel
+            </h3>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+
+                <div class="form-group">
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="username"
+                        placeholder="Enter Username"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <input
+                        type="tel"
+                        class="form-control"
+                        name="mobile"
+                        placeholder="Enter Mobile Number"
+                        maxlength="10"
+                        pattern="[0-9]{10}"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <input
+                        type="password"
+                        class="form-control"
+                        name="password"
+                        placeholder="Enter Password"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <select class="form-control" name="std">
+                        <option value="Candidate">Candidate</option>
+                        <option value="Voter">Voter</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-dark btn-block" type="submit">
+                    Login
+                </button>
+
+                <a href="{{ url_for('results') }}" class="btn btn-warning btn-block mt-2">
+                    View Results
+                </a>
+
+            </form>
+
+            <p class="text-center mt-4">
+                Don't have an account?
+                <a href="{{ url_for('registration_page') }}" class="text-white">
+                    Register Here
+                </a>
+            </p>
+
+            <p class="text-center text-white mt-3">
+                Developed by <strong>VISHAL</strong> | 2026
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
